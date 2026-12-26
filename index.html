@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f30">
+<title>UrbanSense · 城市时空智能感知与环境交互平台</title>
+<meta name="description" content="让一张地图承载团队研究。以地点和时间连接城市观测、AI 检索与团队协作，沿着分析结论回到原始材料。">
+<meta property="og:title" content="UrbanSense · 城市时空智能感知与环境交互平台">
+<meta property="og:description" content="让一张地图承载团队研究。查看产品理念、AI 研究助手、三维地图交互和工程实践。">
+<meta property="og:image" content="https://fictivemotion.github.io/UrbanSense/assets/cover.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/hangzhou.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="tour.js" defer></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol viewBox="0 0 24 24" id="go"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M5 4.8Q5 2.8 7 3.9L20 11q1.9 1 0 2L7 20.1q-2 1.1-2-.9z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="close"><path d="m5 5 14 14m-14 0L19 5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="enlarge"><path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="pin"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</svg>
+<header id="top">
+ <div class="scape" aria-hidden="true"><img src="assets/hangzhou.webp" fetchpriority="high" alt=""></div>
+ <nav class="wrap" aria-label="主导航">
+  <a class="brand" href="#top"><img src="assets/mark.svg" width="38" height="32" alt="">UrbanSense</a>
+  <div class="navlinks"><a class="design-nav" href="#design">设计思路</a><a href="#guide">功能导览</a><a href="#engineering">工程实践</a><a class="git" href="https://github.com/fictivemotion/UrbanSense">GitHub <svg class="external"><use href="#go"/></svg></a></div>
+ </nav>
+ <div class="wrap hero">
+  <div class="kicker">Urban research &nbsp; / &nbsp; AI + GIS</div>
+  <h1>Urban<i>Sense</i></h1>
+  <h2>让一张地图承载团队研究</h2>
+  <p>我以地点和时间为线索，把城市观测、专题分析和 AI 研究助手放进同一个工作空间。团队既能看见一座城市怎样变化，也能沿着每个判断找回原始依据。</p>
+  <div class="actions"><a class="cta" href="#film"><svg><use href="#play"/></svg>播放 72 秒实录</a><a class="more" href="#design">了解设计 <svg class="down"><use href="#go"/></svg></a></div>
+ </div>
+ <div class="wrap strip">
+  <div class="spot"><svg><use href="#pin"/></svg><span id="place" aria-live="polite">杭州 · 建筑用途推断</span><span class="sublabel">Atlas 引擎实景</span></div>
+  <div id="cities" aria-label="切换城市画面"><button aria-pressed="true">杭州</button><button aria-pressed="false">成都</button><button aria-pressed="false">舟山</button><button aria-pressed="false">林芝</button></div>
+ </div>
+</header>
+<main>
+<section class="wrap design" id="design" aria-labelledby="design-title">
+ <div class="kicker">01 &nbsp; / &nbsp; Product design</div>
+ <div class="sectionTitle"><h2 id="design-title">从一处地点，到一份共同的理解</h2></div>
+ <p class="lead">在人文地理研究中，我常常需要把地图里的空间形态、不同时间的观测和人的实际感受放在一起看。换一次工具，就要重新定位，解释材料从哪里来。于是我把研究对象放在工作空间的中心，让资料、工具和协作者围绕它展开。</p>
+ <div class="design-grid">
+  <figure id="design-figure">
+   <a id="design-image" href="#view-aoi"><img src="assets/nanjing.webp" alt="南京清凉山公园的边界、周边建筑和悬浮属性栏" loading="lazy"></a>
+   <figcaption><span id="design-caption" aria-live="polite">南京 · 清凉山公园与周边街区</span><a id="design-open" href="#view-aoi">查看界面 <svg class="external"><use href="#go"/></svg></a></figcaption>
+  </figure>
+  <div class="angles" role="group" aria-label="切换产品设计视角">
+   <button type="button" aria-pressed="true" aria-controls="design-figure" data-feature="aoi" data-image="nanjing" data-caption="南京 · 清凉山公园与周边街区" data-alt="南京清凉山公园的边界、周边建筑和悬浮属性栏"><strong>围绕地点组织工作</strong><span>在同一视野里对照不同来源和时期的材料。切换分析任务时保留选中对象和地图范围，让研究者沿着原来的思路追问。</span></button>
+   <button type="button" aria-pressed="false" aria-controls="design-figure" data-feature="harness" data-image="harness" data-caption="研究助手 · 示例对话与项目资料" data-alt="研究助手在项目会话里讨论比较依据"><strong>让 AI 参与研究过程</strong><span>研究助手拆解问题，调度多个智能体并行检索，组织资料并保留引用。研究者能回查出处，把结论、方法和地图工程留给团队。</span></button>
+   <button type="button" aria-pressed="false" aria-controls="design-figure" data-feature="parks" data-image="park" data-caption="专题分析 · 示例分布与指标详情" data-alt="浅色磨砂面板在全屏专题地图上展示指标与变化"><strong>让地图始终是视觉主体</strong><span>深色玻璃承载导航，浅色磨砂面板留给需要细读的资料。图层随观察尺度展开，工具按需出现，给空间关系留出视野。</span></button>
+  </div>
+ </div>
+ <p class="role"><strong>我的工作</strong>独立负责城市时空智能感知与环境交互平台的需求梳理、信息架构、地图交互与原型验收，借助 AI 编程工具完成前后端集成和云端部署。</p>
+</section>
+<section class="wrap guide" id="guide">
+ <div class="kicker">02 &nbsp; / &nbsp; Product tour</div>
+ <div class="sectionTitle"><h2>功能导览</h2><p>从城市观测、空间分析到研究协作，点击界面查看设计与实录。</p></div>
+ <div class="filter" role="group" aria-label="按功能筛选"></div>
+ <div class="cards"></div>
+ <noscript>
+ <a href="https://github.com/fictivemotion/UrbanSense#readme">浏览图文导览</a> · <a href="media/UrbanSense.mp4">播放视频</a>
+ <ul>
+  <li><a href="assets/hangzhou.webp"><b>三维城市与建筑</b></a>　用建筑体量和用途分色表达街区结构，比较城市之间的空间差异。</li>
+  <li><a href="assets/nanjing.webp"><b>公园与广场边界</b></a>　点选兴趣区域（AOI），把公园边界和周围建筑放在同一视野核对。</li>
+  <li><a href="assets/observatory.webp"><b>爬虫观测中心</b></a>　让研究团队了解观测资料的来路，分辨城市变化与数据采集异常。</li>
+  <li><a href="assets/chain.webp"><b>新能源产业链图谱</b></a>　沿产业环节追踪到企业、活动与政策记录，查看一条关系的依据。</li>
+  <li><a href="assets/parks.webp"><b>公园多维感知评估</b></a>　在专题地图选择城市样本，比较不同时间段的感知评分与距离梯度。</li>
+  <li><a href="assets/gis.webp"><b>RustGIS 空间工作台</b></a>　在 GIS 编辑器里叠加步行样线、沿途观测点、水体与街区，检查样点布局。</li>
+  <li><a href="assets/today.webp"><b>今日任务与专注</b></a>　将当天的观察计划、任务进度和专注计时器放在同一页。</li>
+  <li><a href="assets/calendar.webp"><b>团队日历</b></a>　在月历里查看外业和整理工作的时间分布，按日期找到具体任务。</li>
+  <li><a href="assets/notes.webp"><b>阅读与研究笔记</b></a>　保留研究问题、观察方法与判断依据，让下一位协作者能沿着原文继续分析。</li>
+  <li><a href="assets/harness.webp"><b>Harness 研究助手</b></a>　结合项目资料拆解问题，讨论指标选择，让团队能从回答回到原始材料。</li>
+  <li><a href="assets/library.webp"><b>共享资料库</b></a>　按主题归档观察手册、地图与分析资料，按创建人和文件名检索。</li>
+  <li><a href="assets/morning.webp"><b>昼夜场景与成员入口</b></a>　在同一片湖岸观察光线与界面如何随白昼、黄昏、夜间切换。</li>
+ </ul>
+ <style>.filter,.actions,#cities{display:none}</style>
+ </noscript>
+ <div class="guideFoot"><p><strong>团队协作</strong>　采集维护人员排查异常，研究人员在地图上核对样本，任务发布人与执行人通过日历、笔记和资料库跟进研究进度。</p><p style="margin-top:10px">画面来自 UrbanSense 实际界面。地图使用已缓存的地理瓦片及引擎核验截图，观测、专题分析与协同模块使用示例数据。<a href="#sources-note">查看来源与说明 ↘</a></p></div>
+</section>
+<section id="engineering">
+ <div class="wrap">
+  <div class="kicker">03 &nbsp; / &nbsp; Engineering</div>
+  <div class="sectionTitle"><h2>让地图跟得上研究者的视线</h2></div>
+  <div class="engineGrid">
+   <div class="problem">
+    <p>空间研究需要在全市和街区之间反复切换。我把这种观察习惯转成地图的加载规则。缩小时先看整体分布，放大后再请求当前范围的细节。移动视野时优先保留相邻区域共用的数据，优先加载视野中心的内容。</p>
+    <p class="build-note">前端使用 React、TypeScript、MapLibre 与 WebGL，Python 服务处理观测记录、空间查询和协作资料。如果两个图层需要同一块瓦片，地图引擎会合并请求。</p>
+    <div class="textlinks"><a href="https://github.com/fictivemotion/UrbanSense/blob/main/docs/architecture.md">系统架构 ↗</a><a href="https://github.com/fictivemotion/UrbanSense/blob/main/docs/field-notes.md">性能记录 ↗</a></div>
+   </div>
+   <div class="lab">
+    <div class="labTitle"><b>瓦片请求示意</b><span>模拟场景</span></div>
+    <p>两个图层同时读取一块瓦片。第一次请求失败后，系统只需重试一次，就能让两个图层都拿到数据。</p>
+    <ol id="trace">
+     <li>合并两个图层的请求 <small>1 次请求</small></li>
+     <li>服务暂时不可用 <small>HTTP 503</small></li>
+     <li>重试成功，分别送达 <small>HTTP 200</small></li>
+     <li>再次读取命中缓存 <small>新增 0 次请求</small></li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap" id="sources-note">
+ <div><a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="30" alt="">UrbanSense</a>
+ <a href="#top">返回顶部 ↑</a></div>
+ <p>本页仅供展示。未经书面授权，不得复制或使用自有源码及原创素材。<a href="https://github.com/fictivemotion/UrbanSense/blob/main/LICENSE">查看授权声明 ↗</a></p>
+ <p>录制在隔离环境中完成，部分地图画面收起了空白统计卡，视频经剪辑并配乐。画面中的任务、对话和统计数字仅用于演示。<a href="https://github.com/fictivemotion/UrbanSense/blob/main/docs/field-notes.md">查看核验记录与素材说明 ↗</a></p>
+ <p>地图与地理数据 · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Overture Maps · Natural Earth · CBMF · GlobalBuildingAtlas · CNBH-10m · GHSL &nbsp; / &nbsp; GIS 编辑器 · RustGIS</p>
+</footer>
+<dialog id="viewer" aria-label="功能详情">
+ <div class="modalTop"><span class="kicker" id="counter"></span><div class="controls">
+ <button class="round prev" aria-label="上一个功能"><svg class="back"><use href="#go"/></svg></button>
+ <button class="round next" aria-label="下一个功能"><svg><use href="#go"/></svg></button>
+ <button class="round exit" aria-label="关闭详情" autofocus><svg><use href="#close"/></svg></button></div></div>
+ <div class="detailGrid"><div><button class="zoom" aria-label="放大界面截图"><img id="shot" alt=""><span><svg><use href="#enlarge"/></svg></span></button><div id="alternatives"></div></div>
+ <div class="detailText"><h2 id="name"></h2><p id="summary"></p><div id="steps"></div><small id="credit"></small><div id="related"></div></div></div>
+</dialog>
+<dialog id="movie" aria-label="UrbanSense 产品实录">
+ <div class="modalTop"><span>UrbanSense &nbsp; / &nbsp; 让一张地图承载团队研究</span><button class="round exit" aria-label="关闭视频" autofocus><svg><use href="#close"/></svg></button></div>
+ <div class="cinema"><video controls controlslist="nodownload" playsinline preload="none" aria-label="UrbanSense 72 秒产品实录" src="media/UrbanSense.mp4" poster="assets/cover.jpg"></video><div id="chapters"></div></div>
+ <div class="movieFoot"><span>城市观测　/　三维地图　/　AI 研究与协作</span><a href="https://github.com/fictivemotion/UrbanSense/blob/main/LICENSE">仅供观看 ↗</a></div>
+</dialog>
+<dialog id="full" aria-label="原尺寸界面截图"><button class="round exit" aria-label="关闭大图" autofocus><svg><use href="#close"/></svg></button><div><img alt=""></div></dialog>
+</body></html>

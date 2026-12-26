@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+*.db
+*.sqlite*
+*.pem
+*.key
+*.zip
+*.tgz
+*.csv
